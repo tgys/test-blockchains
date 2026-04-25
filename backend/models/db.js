@@ -74,6 +74,12 @@ function saveReservation(reservation) {
   return reservation;
 }
 
+function deleteReservation(id) {
+  const db = read();
+  db.reservations = db.reservations.filter((r) => r.id !== id);
+  write(db);
+}
+
 // --- Payments ---
 function getPayments() { return read().payments; }
 function savePayment(payment) {
@@ -126,7 +132,7 @@ function saveTransaction(transaction) {
 
 module.exports = {
   getUsers, getUserByAddress, upsertUser,
-  getReservations, getReservationById, getReservationsByAddress, saveReservation,
+  getReservations, getReservationById, getReservationsByAddress, saveReservation, deleteReservation,
   getPayments, savePayment,
   getAnalytics, updateAnalytics,
   saveEvent, getEvents,

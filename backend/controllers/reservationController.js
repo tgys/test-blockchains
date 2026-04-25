@@ -18,8 +18,7 @@ class ReservationController {
   async confirm(req, res) {
     try {
       const { id } = req.params;
-      const { txHash } = req.body;
-      const updated = await reservationService.confirmReservation(id, txHash);
+      const updated = await reservationService.confirmReservation(id);
       return successResponse(res, updated, "Reservation confirmed");
     } catch (err) {
       return errorResponse(res, err.message);

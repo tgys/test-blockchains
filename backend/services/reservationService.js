@@ -47,33 +47,52 @@ async function createReservation({ renterAddress, carName, pickUpDate, dropOffDa
   db.upsertUser(renterAddress, { lastActivity: new Date().toISOString() });
   logger.info("Reservation created", { id: reservation.id, renterAddress, carName });
 
-  return reservation;
+  try {
+    const { chainReservationId, txHash } = await blockchainService.bookCarOnChain(
+      renterAddress,
+      car.name,
+      pickUpDate,
+      dropOffDate
+    );
+    const withChain = {
+      ...reservation,
+      chainReservationId,
+      txHash,
+      updatedAt: new Date().toISOString(),
+    };
+    db.saveReservation(withChain);
+    logger.info("Reservation written on-chain", { id: reservation.id, chainReservationId, txHash });
+    return withChain;
+  } catch (err) {
+    logger.error("On-chain booking failed; rolling back local reservation", { id: reservation.id, error: err.message });
+    db.deleteReservation(reservation.id);
+    throw err;
+  }
 }
 
-async function confirmReservation(reservationId, txHash) {
+async function confirmReservation(reservationId) {
   const reservation = db.getReservationById(reservationId);
   if (!reservation) throw new Error("Reservation not found");
   if (reservation.status === "cancelled") throw new Error("Cannot confirm a cancelled reservation");
-
-  // Verify tx on chain
-  let txDetails = null;
-  try {
-    txDetails = await blockchainService.getTransactionDetails(txHash);
-  } catch (err) {
-    logger.warn("Could not verify tx on chain", { txHash, error: err.message });
+  if (!reservation.chainReservationId) {
+    throw new Error("Reservation was never written to the blockchain");
   }
+
+  const receipt = await blockchainService.confirmReservationOnChain(
+    Number.parseInt(String(reservation.chainReservationId), 10)
+  );
 
   const updated = {
     ...reservation,
     status: "confirmed",
-    txHash,
-    txDetails: txDetails?.receipt || null,
+    txHash: receipt.transactionHash,
+    confirmTxHash: receipt.transactionHash,
     updatedAt: new Date().toISOString(),
   };
 
   db.saveReservation(updated);
   db.updateAnalytics(reservation.carName, reservation.pricing.discountedEth);
-  logger.info("Reservation confirmed", { id: reservationId, txHash });
+  logger.info("Reservation confirmed on-chain", { id: reservationId, txHash: receipt.transactionHash });
 
   return updated;
 }

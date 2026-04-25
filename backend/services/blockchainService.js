@@ -155,14 +155,52 @@ async function getAllReservationsFromChain() {
   return results;
 }
 
+function extractCarBookedReservationId(receipt, contract) {
+  const contractLo = String(contract.address).toLowerCase();
+  const ev = receipt.events?.find((e) => e.event === "CarBooked");
+  if (ev && ev.args?.reservationId != null) {
+    return ev.args.reservationId.toString();
+  }
+  const carBookedTopic = contract.interface.getEventTopic("CarBooked");
+  for (const log of receipt.logs || []) {
+    if (String(log.address).toLowerCase() !== contractLo) continue;
+    try {
+      const parsed = contract.interface.parseLog(log);
+      if (parsed?.name === "CarBooked" && parsed.args?.reservationId != null) {
+        return parsed.args.reservationId.toString();
+      }
+    } catch (_) {}
+    if (log.topics[0] === carBookedTopic && log.topics[1] != null) {
+      return ethers.BigNumber.from(log.topics[1]).toString();
+    }
+  }
+  throw new Error(
+    "CarBooked not found in receipt: check contract ABI and CONTRACT_ADDRESS"
+  );
+}
+
 async function bookCarOnChain(renterAddress, carType, pickUpDate, dropOffDate) {
+  const contract = getContract();
   const pickTs = Math.floor(new Date(pickUpDate).getTime() / 1000);
   const dropTs = Math.floor(new Date(dropOffDate).getTime() / 1000);
-  // Backend signs the tx — renter address is passed as a parameter
-  const tx = await getContract().bookCar(renterAddress, carType, pickTs, dropTs);
+  const tx = await contract.bookCar(renterAddress, carType, pickTs, dropTs);
   const receipt = await tx.wait();
-  logger.info("bookCar tx confirmed", { txHash: receipt.transactionHash });
-  return receipt;
+  const chainReservationId = extractCarBookedReservationId(receipt, contract);
+  logger.info("bookCar tx confirmed", {
+    txHash: receipt.transactionHash,
+    chainReservationId,
+  });
+  return { receipt, chainReservationId, txHash: receipt.transactionHash };
+}
+
+async function getRenterReservationIds(renterAddress) {
+  const ids = await getContract().getReservationIds(renterAddress);
+  return ids.map((id) => id.toString());
+}
+
+async function getTotalRentalDays() {
+  const v = await getContract().getTotalRentalDays();
+  return v.toString();
 }
 
 async function confirmReservationOnChain(reservationId) {
@@ -212,8 +250,17 @@ async function getContractInfo() {
 function startEventListener() {
   const c = getContract();
 
-  c.on("CarBooked", (renter, carType, pickUpDate, dropOffDate, event) => {
-    const data = { type: "CarBooked", renter, carType, pickUpDate: pickUpDate.toNumber(), dropOffDate: dropOffDate.toNumber(), txHash: event.transactionHash, blockNumber: event.blockNumber };
+  c.on("CarBooked", (reservationId, renter, carType, pickUpDate, dropOffDate, event) => {
+    const data = {
+      type: "CarBooked",
+      reservationId: reservationId.toString(),
+      renter,
+      carType,
+      pickUpDate: pickUpDate.toNumber(),
+      dropOffDate: dropOffDate.toNumber(),
+      txHash: event.transactionHash,
+      blockNumber: event.blockNumber,
+    };
     db.saveEvent(data);
     logger.info("Event: CarBooked", data);
   });
@@ -249,4 +296,7 @@ module.exports = {
   getContract,
   getSigner,
   getProvider,
+  getRenterReservationIds,
+  getTotalRentalDays,
+  extractCarBookedReservationId,
 };

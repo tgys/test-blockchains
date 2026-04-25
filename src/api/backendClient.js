@@ -35,8 +35,7 @@ export const createReservation = (payload) => request("POST", "/api/reservations
 export const getReservationById = (id) => request("GET", `/api/reservations/${id}`);
 export const getReservationsByAddress = (address) =>
   request("GET", `/api/reservations/address/${address}`);
-export const confirmReservation = (id, txHash) =>
-  request("PATCH", `/api/reservations/${id}/confirm`, { txHash });
+export const confirmReservation = (id) => request("PATCH", `/api/reservations/${id}/confirm`);
 export const cancelReservation = (id, renterAddress) =>
   request("DELETE", `/api/reservations/${id}`, { renterAddress });
 

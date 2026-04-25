@@ -14,6 +14,7 @@ class ContractEventService {
 
   async handleCarBooked(event) {
     logger.info("CarBooked event detected", {
+      reservationId: event.args.reservationId?.toString?.(),
       renter: event.args.renter,
       carType: event.args.carType,
       blockNumber: event.blockNumber,
@@ -21,6 +22,7 @@ class ContractEventService {
 
     db.saveEvent({
       type: "CarBooked",
+      reservationId: event.args.reservationId.toString(),
       renter: event.args.renter,
       carType: event.args.carType,
       pickUpDate: event.args.pickUpDate.toString(),

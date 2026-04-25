@@ -135,3 +135,127 @@ For more info go to https://v2.hardhat.org/HH502 or run Hardhat with --show-stac
 [2026-04-17T13:53:18.013Z] [INFO]   GET    /api/pricing/quote
 [2026-04-17T13:53:18.014Z] [INFO]   GET    /api/pricing/all
 [2026-04-17T13:53:18.014Z] [INFO] ─────────────────────────────────────────────────────
+[2026-04-25T18:10:56.405Z] [INFO] Starting Car Rental Backend...
+[2026-04-25T18:11:31.696Z] [INFO] Starting Car Rental Backend...
+[2026-04-25T18:11:32.207Z] [INFO] Server running on http://localhost:5000
+[2026-04-25T18:11:32.208Z] [INFO] Environment: development
+[2026-04-25T18:11:32.208Z] [INFO] Blockchain: unknown (chainId: 31337)
+[2026-04-25T18:11:32.208Z] [INFO] Contract: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+[2026-04-25T18:11:32.208Z] [INFO] ─── API Routes ───────────────────────────────────────
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /health
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/status
+[2026-04-25T18:11:32.208Z] [INFO]   ── Cars ──
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/cars
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/cars/:id/quote
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/cars/prices
+[2026-04-25T18:11:32.208Z] [INFO]   ── Reservations ──
+[2026-04-25T18:11:32.208Z] [INFO]   POST   /api/reservations
+[2026-04-25T18:11:32.208Z] [INFO]   PATCH  /api/reservations/:id/confirm
+[2026-04-25T18:11:32.208Z] [INFO]   DELETE /api/reservations/:id
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/reservations/chain
+[2026-04-25T18:11:32.208Z] [INFO]   ── Contract (direct chain calls) ──
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/contract/info
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/contract/count
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/contract/reservation/:id
+[2026-04-25T18:11:32.208Z] [INFO]   POST   /api/contract/book
+[2026-04-25T18:11:32.208Z] [INFO]   POST   /api/contract/confirm/:id
+[2026-04-25T18:11:32.208Z] [INFO]   POST   /api/contract/cancel/:id
+[2026-04-25T18:11:32.208Z] [INFO]   ── Blockchain ──
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/blockchain/status
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/blockchain/balance/:address
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/blockchain/tx/:hash
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/blockchain/events
+[2026-04-25T18:11:32.208Z] [INFO]   ── Wallet ──
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/wallet/:address/balance
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/wallet/:address/nonce
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/wallet/:address/history
+[2026-04-25T18:11:32.208Z] [INFO]   POST   /api/wallet/validate
+[2026-04-25T18:11:32.208Z] [INFO]   POST   /api/wallet/estimate-transfer
+[2026-04-25T18:11:32.208Z] [INFO]   ── Gas ──
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/gas/price
+[2026-04-25T18:11:32.208Z] [INFO]   POST   /api/gas/estimate
+[2026-04-25T18:11:32.208Z] [INFO]   POST   /api/gas/estimate/batch
+[2026-04-25T18:11:32.208Z] [INFO]   ── Payments ──
+[2026-04-25T18:11:32.208Z] [INFO]   POST   /api/payments/verify
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/payments/revenue
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/payments/reservation/:id
+[2026-04-25T18:11:32.208Z] [INFO]   ── Events ──
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/events
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/events/latest
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/events/types
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/events/query
+[2026-04-25T18:11:32.208Z] [INFO]   ── Notifications (SSE) ──
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/notifications/subscribe/:address
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/notifications/stats
+[2026-04-25T18:11:32.208Z] [INFO]   ── Users ──
+[2026-04-25T18:11:32.208Z] [INFO]   POST   /api/users/auth
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/users/:address
+[2026-04-25T18:11:32.208Z] [INFO]   ── Analytics ──
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/analytics
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/analytics/cars
+[2026-04-25T18:11:32.208Z] [INFO]   ── Pricing ──
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/pricing/quote
+[2026-04-25T18:11:32.208Z] [INFO]   GET    /api/pricing/all
+[2026-04-25T18:11:32.208Z] [INFO] ─────────────────────────────────────────────────────
+[2026-04-25T18:12:08.958Z] [INFO] SIGINT received, shutting down...
+[2026-04-25T18:12:35.377Z] [INFO] Starting Car Rental Backend...
+[2026-04-25T18:12:35.895Z] [INFO] Server running on http://localhost:5000
+[2026-04-25T18:12:35.895Z] [INFO] Environment: development
+[2026-04-25T18:12:35.895Z] [INFO] Blockchain: unknown (chainId: 31337)
+[2026-04-25T18:12:35.895Z] [INFO] Contract: 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+[2026-04-25T18:12:35.895Z] [INFO] ─── API Routes ───────────────────────────────────────
+[2026-04-25T18:12:35.895Z] [INFO]   GET    /health
+[2026-04-25T18:12:35.895Z] [INFO]   GET    /api/status
+[2026-04-25T18:12:35.895Z] [INFO]   ── Cars ──
+[2026-04-25T18:12:35.895Z] [INFO]   GET    /api/cars
+[2026-04-25T18:12:35.895Z] [INFO]   GET    /api/cars/:id/quote
+[2026-04-25T18:12:35.895Z] [INFO]   GET    /api/cars/prices
+[2026-04-25T18:12:35.895Z] [INFO]   ── Reservations ──
+[2026-04-25T18:12:35.895Z] [INFO]   POST   /api/reservations
+[2026-04-25T18:12:35.895Z] [INFO]   PATCH  /api/reservations/:id/confirm
+[2026-04-25T18:12:35.895Z] [INFO]   DELETE /api/reservations/:id
+[2026-04-25T18:12:35.895Z] [INFO]   GET    /api/reservations/chain
+[2026-04-25T18:12:35.895Z] [INFO]   ── Contract (direct chain calls) ──
+[2026-04-25T18:12:35.895Z] [INFO]   GET    /api/contract/info
+[2026-04-25T18:12:35.895Z] [INFO]   GET    /api/contract/count
+[2026-04-25T18:12:35.895Z] [INFO]   GET    /api/contract/reservation/:id
+[2026-04-25T18:12:35.895Z] [INFO]   POST   /api/contract/book
+[2026-04-25T18:12:35.895Z] [INFO]   POST   /api/contract/confirm/:id
+[2026-04-25T18:12:35.895Z] [INFO]   POST   /api/contract/cancel/:id
+[2026-04-25T18:12:35.895Z] [INFO]   ── Blockchain ──
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/blockchain/status
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/blockchain/balance/:address
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/blockchain/tx/:hash
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/blockchain/events
+[2026-04-25T18:12:35.896Z] [INFO]   ── Wallet ──
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/wallet/:address/balance
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/wallet/:address/nonce
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/wallet/:address/history
+[2026-04-25T18:12:35.896Z] [INFO]   POST   /api/wallet/validate
+[2026-04-25T18:12:35.896Z] [INFO]   POST   /api/wallet/estimate-transfer
+[2026-04-25T18:12:35.896Z] [INFO]   ── Gas ──
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/gas/price
+[2026-04-25T18:12:35.896Z] [INFO]   POST   /api/gas/estimate
+[2026-04-25T18:12:35.896Z] [INFO]   POST   /api/gas/estimate/batch
+[2026-04-25T18:12:35.896Z] [INFO]   ── Payments ──
+[2026-04-25T18:12:35.896Z] [INFO]   POST   /api/payments/verify
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/payments/revenue
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/payments/reservation/:id
+[2026-04-25T18:12:35.896Z] [INFO]   ── Events ──
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/events
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/events/latest
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/events/types
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/events/query
+[2026-04-25T18:12:35.896Z] [INFO]   ── Notifications (SSE) ──
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/notifications/subscribe/:address
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/notifications/stats
+[2026-04-25T18:12:35.896Z] [INFO]   ── Users ──
+[2026-04-25T18:12:35.896Z] [INFO]   POST   /api/users/auth
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/users/:address
+[2026-04-25T18:12:35.896Z] [INFO]   ── Analytics ──
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/analytics
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/analytics/cars
+[2026-04-25T18:12:35.896Z] [INFO]   ── Pricing ──
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/pricing/quote
+[2026-04-25T18:12:35.896Z] [INFO]   GET    /api/pricing/all
+[2026-04-25T18:12:35.896Z] [INFO] ─────────────────────────────────────────────────────

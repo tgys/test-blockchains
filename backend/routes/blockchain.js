@@ -1,4 +1,5 @@
 const router = require("express").Router();
+const { ethers } = require("ethers");
 const blockchainService = require("../services/blockchainService");
 const db = require("../models/db");
 const { successResponse, errorResponse, isValidEthAddress } = require("../utils/helpers");
@@ -19,11 +20,42 @@ router.get("/reservations", async (req, res) => {
   }
 });
 
-// GET /api/blockchain/reservations/:id - single reservation from chain
+// GET /api/blockchain/stats/total-days — cumulative whole-day rental span for active (non-empty) slots
+router.get("/stats/total-days", async (req, res) => {
+  try {
+    const cumulativeRentalDays = await blockchainService.getTotalRentalDays();
+    return successResponse(res, { cumulativeRentalDays });
+  } catch (err) {
+    return errorResponse(res, err.message, 500);
+  }
+});
+
+// GET /api/blockchain/renter/:address/reservations — on-chain reservation IDs for a renter
+router.get("/renter/:address/reservations", async (req, res) => {
+  const { address } = req.params;
+  if (!isValidEthAddress(address)) return errorResponse(res, "Invalid Ethereum address", 422);
+  try {
+    const checksum = ethers.utils.getAddress(address);
+    const ids = await blockchainService.getRenterReservationIds(checksum);
+    return successResponse(res, ids);
+  } catch (err) {
+    return errorResponse(res, err.message, 500);
+  }
+});
+
+// GET /api/blockchain/reservations/:id — Minted-style summary: chainReservationId + confirmed
 router.get("/reservations/:id", async (req, res) => {
   try {
-    const reservation = await blockchainService.getReservationFromChain(parseInt(req.params.id));
-    return successResponse(res, reservation);
+    const id = parseInt(req.params.id, 10);
+    if (Number.isNaN(id)) return errorResponse(res, "Invalid reservation id", 400);
+    const r = await blockchainService.getReservationFromChain(id);
+    if (!r.renter || r.renter === ethers.constants.AddressZero) {
+      return errorResponse(res, "Reservation not found on blockchain", 404);
+    }
+    return successResponse(res, {
+      chainReservationId: String(id),
+      confirmed: r.confirmed === true,
+    });
   } catch (err) {
     return errorResponse(res, err.message, 404);
   }
